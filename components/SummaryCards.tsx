@@ -18,11 +18,11 @@ function CardComponent({
   color,
 }: SummaryCardProps) {
   return (
-    <div className="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 rounded-xl p-6 hover:border-slate-300 dark:hover:border-slate-600/50 transition-colors">
+    <div className="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 rounded-xl p-4 md:p-6 hover:border-slate-300 dark:hover:border-slate-600/50 transition-colors">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm text-slate-500 dark:text-slate-400">{title}</p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-white mt-2">{value}</p>
+          <p className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mt-2">{value}</p>
           {trend && trendValue && (
             <div
               className={`flex items-center gap-1 mt-2 text-sm ${
@@ -34,14 +34,14 @@ function CardComponent({
               ) : (
                 <TrendingDown className="w-4 h-4" />
               )}
-              <span>{trendValue}</span>
+              <span className="text-xs md:text-sm">{trendValue}</span>
             </div>
           )}
         </div>
         <div
-          className={`p-3 rounded-lg ${color}`}
+          className={`p-2 md:p-3 rounded-lg ${color}`}
         >
-          <Icon className="w-6 h-6 text-white" />
+          <Icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
         </div>
       </div>
     </div>
@@ -77,7 +77,7 @@ export default function SummaryCards() {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
       {cards.map((card) => (
         <CardComponent key={card.title} {...card} />
       ))}
