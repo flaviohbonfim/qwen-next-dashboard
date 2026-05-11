@@ -38,7 +38,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50 to-slate-100 dark:from-slate-900 dark:via-blue-950 dark:to-slate-900">
       <div className="w-full max-w-md px-6">
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
@@ -46,13 +46,13 @@ export default function LoginPage() {
               <BarChart3 className="w-10 h-10 text-white" />
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-white">Finance Dashboard</h1>
-          <p className="text-slate-400 mt-2">Faça login para continuar</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Finance Dashboard</h1>
+          <p className="text-slate-500 dark:text-slate-400 mt-2">Faça login para continuar</p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-8 shadow-2xl"
+          className="bg-white dark:bg-slate-800/50 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-8 shadow-2xl"
         >
           {error && (
             <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg">
@@ -64,7 +64,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="username"
-                className="block text-sm font-medium text-slate-300 mb-2"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2"
               >
                 Usuário
               </label>
@@ -73,7 +73,7 @@ export default function LoginPage() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-900/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                 placeholder="Digite seu usuário"
                 required
               />
@@ -82,7 +82,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-medium text-slate-300 mb-2"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2"
               >
                 Senha
               </label>
@@ -91,7 +91,7 @@ export default function LoginPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-900/50 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                 placeholder="Digite sua senha"
                 required
               />
@@ -114,9 +114,9 @@ export default function LoginPage() {
           </div>
         </form>
 
-        <p className="text-center text-slate-500 text-sm mt-6">
-          Demo: usuário <span className="text-slate-300">admin</span> / senha{" "}
-          <span className="text-slate-300">admin123</span>
+        <p className="text-center text-slate-400 dark:text-slate-500 text-sm mt-6">
+          Demo: usuário <span className="text-slate-700 dark:text-slate-300">admin</span> / senha{" "}
+          <span className="text-slate-700 dark:text-slate-300">admin123</span>
         </p>
       </div>
     </div>

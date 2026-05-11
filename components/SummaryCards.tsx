@@ -18,11 +18,11 @@ function CardComponent({
   color,
 }: SummaryCardProps) {
   return (
-    <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-6 hover:border-slate-600/50 transition-colors">
+    <div className="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 rounded-xl p-6 hover:border-slate-300 dark:hover:border-slate-600/50 transition-colors">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-slate-400">{title}</p>
-          <p className="text-2xl font-bold text-white mt-2">{value}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">{title}</p>
+          <p className="text-2xl font-bold text-slate-900 dark:text-white mt-2">{value}</p>
           {trend && trendValue && (
             <div
               className={`flex items-center gap-1 mt-2 text-sm ${

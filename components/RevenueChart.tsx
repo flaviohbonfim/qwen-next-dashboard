@@ -10,6 +10,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import { useTheme } from "@/app/providers";
 
 const chartData = [
   { month: "Jan", receita: 12000, despesa: 8500 },
@@ -27,14 +28,16 @@ const chartData = [
 ];
 
 export default function RevenueChart() {
+  const { chartColors } = useTheme();
+
   return (
-    <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-6">
+    <div className="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 rounded-xl p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-lg font-semibold text-white">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
             Receitas vs Despesas
           </h2>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Comparativo mensal do ano atual
           </p>
         </div>
@@ -46,28 +49,28 @@ export default function RevenueChart() {
             data={chartData}
             margin={{ top: 10, right: 30, left: 20, bottom: 5 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+            <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
             <XAxis
               dataKey="month"
-              stroke="#94a3b8"
+              stroke={chartColors.axis}
               fontSize={12}
             />
             <YAxis
-              stroke="#94a3b8"
+              stroke={chartColors.axis}
               fontSize={12}
               tickFormatter={(value) => `R$${(value / 1000).toFixed(0)}k`}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "#1e293b",
-                border: "1px solid #334155",
+                backgroundColor: chartColors.tooltipBg,
+                border: `1px solid ${chartColors.tooltipBorder}`,
                 borderRadius: "8px",
-                color: "#f1f5f9",
+                color: chartColors.tooltipText,
               }}
               formatter={(value: number) => [`R$ ${value.toLocaleString("pt-BR")}`, ""]}
             />
             <Legend
-              wrapperStyle={{ color: "#94a3b8", fontSize: "14px" }}
+              wrapperStyle={{ color: chartColors.legend, fontSize: "14px" }}
             />
             <Bar
               dataKey="receita"
