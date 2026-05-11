@@ -1,13 +1,22 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import DashboardLayoutClient from "@/components/DashboardLayoutClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Dashboard - Finance Dashboard",
 };
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  const session = await getServerSession(authOptions);
+
+  return (
+    <DashboardLayoutClient session={session}>
+      {children}
+    </DashboardLayoutClient>
+  );
 }
